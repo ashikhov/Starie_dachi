@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ТЦ «Старые дачи» — районный торговый центр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #5c6578;
+      --primary: #2e67f6;
+      --primary-dark: #1f4bc2;
+      --border: #d9e3f3;
+      --accent: #eaf0ff;
+      --ok: #137f48;
+      --danger: #b11f1f;
+      --radius: 14px;
+      --shadow: 0 12px 24px rgba(18, 36, 74, 0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { width: min(1160px, 92vw); margin: 0 auto; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .logo {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .logo span { color: var(--primary); }
+    .nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav a:hover { color: var(--primary); }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+    .hero { padding: 56px 0 26px; }
+    .hero-wrap {
+      background: linear-gradient(145deg, #ffffff 0%, #eef3ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 22px;
+    }
+    .badge {
+      background: var(--accent);
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      border-radius: 999px;
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 5vw, 46px);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .lead { color: var(--muted); margin-bottom: 18px; max-width: 650px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .metrics {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .metric strong { display: block; font-size: 20px; }
+    .metric span { font-size: 12px; color: var(--muted); }
+    .hero-side {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .hero-side h3 { font-size: 20px; }
+    .mini {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8faff;
+    }
+
+    section { padding: 20px 0 8px; }
+    .section-head {
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+    }
+    .section-head h2 { font-size: clamp(22px, 4vw, 32px); line-height: 1.2; }
+    .section-head p { color: var(--muted); max-width: 600px; font-size: 14px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .card h3 { margin-bottom: 8px; font-size: 18px; }
+    .card p { color: var(--muted); font-size: 14px; }
+    .list { margin-top: 8px; list-style: none; display: grid; gap: 6px; }
+    .list li {
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #f9fbff;
+    }
+    .roles .card { min-height: 170px; }
+
+    .filters {
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .filters select {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    .tenant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .tenant {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      padding: 12px;
+    }
+    .tenant h4 { font-size: 16px; margin-bottom: 4px; }
+    .tenant p { color: var(--muted); font-size: 13px; }
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 12px;
+      margin-top: 8px;
+      margin-right: 6px;
+      background: #f3f7ff;
+    }
+    .empty {
+      display: none;
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .map-box {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .map-box p { color: var(--muted); font-size: 14px; margin-bottom: 4px; }
+    form {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    input, textarea {
+      font: inherit;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      width: 100%;
+      background: #fff;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    .inline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .note { display: none; margin-top: 8px; font-size: 13px; color: var(--ok); }
+
+    footer {
+      margin-top: 26px;
+      padding: 20px 0 30px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-wrap, .grid-3, .tenant-grid, .map-box, .filters, .inline, .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="#top">ТЦ <span>Старые дачи</span></a>
+      <nav class="nav">
+        <a href="#about">О ТЦ</a>
+        <a href="#tenants">Арендаторы</a>
+        <a href="#roles">Роли</a>
+        <a href="#portal">Соцпортал</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a class="btn btn-primary" href="#rent">Подать заявку на аренду</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-wrap">
+        <div>
+          <span class="badge">Районный торговый центр</span>
+          <h1>ТЦ «Старые дачи» — центр жизни района у Малаховского озера</h1>
+          <p class="lead">
+            Публичный портал для посетителей, личный кабинет для арендаторов и инструменты управления
+            для администрации ТЦ/УК в единой веб-системе.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#tenants">Каталог арендаторов</a>
+            <a class="btn btn-light" href="https://yandex.ru/maps/-/CPWS6ULs" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>~4 000 м²</strong><span>Общая площадь</span></div>
+            <div class="metric"><strong>~70 000</strong><span>Посетителей в месяц</span></div>
+            <div class="metric"><strong>3 этажа</strong><span>Ритейл, секции, офисы</span></div>
+          </div>
+        </div>
+        <aside class="hero-side">
+          <h3>Специализация этажей</h3>
+          <div class="mini"><strong>1 этаж</strong><p>Ритейл и услуги</p></div>
+          <div class="mini"><strong>2 этаж</strong><p>Спортивные и детские секции</p></div>
+          <div class="mini"><strong>3 этаж</strong><p>Офисные помещения</p></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>Главная страница (публичная часть)</h2>
+          <p>Общая информация о ТЦ, акцент на локацию рядом с озером, новости района и быстрые переходы.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>О торговом центре</h3>
+            <p>Современный районный центр с магазинами и сервисами ежедневного спроса.</p>
+            <ul class="list">
+              <li>Арендаторы и полезные сервисы</li>
+              <li>События и новости района</li>
+              <li>Форма отзывов и обращений</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Быстрые переходы</h3>
+            <ul class="list">
+              <li><a href="#tenants">Магазины и арендаторы</a></li>
+              <li><a href="#about">Спорт и секции</a></li>
+              <li><a href="#rent">Аренда помещений</a></li>
+              <li><a href="#contacts">Контакты</a></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Новости и события</h3>
+            <p>Актуальные мероприятия ТЦ и материалы локального сообщества вокруг Малаховского озера.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tenants">
+      <div class="container">
+        <div class="section-head">
+          <h2>Каталог арендаторов</h2>
+          <p>Фильтрация по категории и этажу согласно техническим требованиям.</p>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <select id="categoryFilter">
+              <option value="all">Все категории</option>
+              <option value="ритейл">Ритейл</option>
+              <option value="услуги">Услуги</option>
+              <option value="спорт">Спорт</option>
+              <option value="детям">Детям</option>
+              <option value="офисы">Офисы</option>
+              <option value="прочее">Прочее</option>
+            </select>
+            <select id="floorFilter">
+              <option value="all">Все этажи</option>
+              <option value="1">1 этаж</option>
+              <option value="2">2 этаж</option>
+              <option value="3">3 этаж</option>
+            </select>
+            <button class="btn btn-light" type="button" id="resetFilters">Сбросить фильтры</button>
+          </div>
+          <div class="tenant-grid" id="tenantGrid">
+            <article class="tenant" data-category="ритейл" data-floor="1"><h4>ООО "Агроаспект"</h4><p>Пятерочка</p><span class="pill">Ритейл</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ООО "Лекарна"</h4><p>Аптека</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ООО "Лекарна"</h4><p>Кафе (1 этаж)</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ИП Бекмурзаева М. Б.</h4><p>Услуги (салон красоты)</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ООО "Нортон"</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ООО "Литос"</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>Адвокат Прель Инна Юрьевна</h4><p>Адвокаты</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="ритейл" data-floor="1"><h4>ИП Холиков Некруз Абдурахмидович</h4><p>Торговля</p><span class="pill">Ритейл</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="прочее" data-floor="1"><h4>МТС</h4><p>Антенна</p><span class="pill">Прочее</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ООО "Евротранссервис"</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ИП Каландарова Ирина Владимировна</h4><p>Офис (евротранссервис)</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ИП Прусаков Владимир Борисович</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ИП Ишкаева Е.И. (ОЗОН)</h4><p>Пункт выдачи Ozon</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="детям" data-floor="2"><h4>ИП Белоусова Екатерина Александровна</h4><p>Детский сад</p><span class="pill">Детям</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ИП Калинин Игорь Владимирович</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ТЕХНОЛОГИЯ ООО</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="спорт" data-floor="2"><h4>Енаев Герман Харисович</h4><p>Спортклуб</p><span class="pill">Спорт</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ООО ТехГарант</h4><p>Юр адрес</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>Тинькофф Банк</h4><p>Банкомат</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="спорт" data-floor="2"><h4>ИП Арутюнян М.С.</h4><p>Гимнастика</p><span class="pill">Спорт</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ИП Хавролева Мария Владимировна</h4><p>Салон красоты</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="детям" data-floor="2"><h4>ИП Сазонова Светлана Сергеевна</h4><p>Иностр. языки</p><span class="pill">Детям</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="ритейл" data-floor="1"><h4>ИП Копанев Данила Евгеньевич</h4><p>Табак</p><span class="pill">Ритейл</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="спорт" data-floor="2"><h4>ИП Мартынова Надежда Владимировна</h4><p>Студия здоровья</p><span class="pill">Спорт</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="офисы" data-floor="3"><h4>ИП Дорошенко Юрий Евгеньевич</h4><p>Офис</p><span class="pill">Офисы</span><span class="pill">3 этаж</span></article>
+            <article class="tenant" data-category="услуги" data-floor="1"><h4>ИП Макарова Валерия</h4><p>Косметический салон</p><span class="pill">Услуги</span><span class="pill">1 этаж</span></article>
+            <article class="tenant" data-category="детям" data-floor="2"><h4>ИП Ящук Полина Анатольевна (ДК)</h4><p>Детс клуб</p><span class="pill">Детям</span><span class="pill">2 этаж</span></article>
+            <article class="tenant" data-category="детям" data-floor="2"><h4>ИП Гусь Нина Олеговна</h4><p>Робототехника</p><span class="pill">Детям</span><span class="pill">2 этаж</span></article>
+          </div>
+          <p class="empty" id="emptyState">По выбранным фильтрам арендаторы не найдены.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roles" class="roles">
+      <div class="container">
+        <div class="section-head">
+          <h2>Роли пользователей и права доступа</h2>
+          <p>Разделение на посетителя, арендатора и администратора ТЦ/УК.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Посетитель</h3>
+            <ul class="list">
+              <li>Просмотр публичных страниц</li>
+              <li>Профили арендаторов</li>
+              <li>Новости и соцпортал</li>
+              <li>Отзывы, запросы, пожелания</li>
+              <li>Заявка на аренду</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Арендатор (ЛК)</h3>
+            <ul class="list">
+              <li>Начисления и счета</li>
+              <li>Оплата аренды и услуг</li>
+              <li>Заказ доп. услуг</li>
+              <li>Профиль и мини-сайт</li>
+              <li>Новости и уведомления</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Администратор ТЦ / УК</h3>
+            <ul class="list">
+              <li>Управление арендаторами и помещениями</li>
+              <li>Начисления через УК-систему</li>
+              <li>Обработка заявок и обращений</li>
+              <li>Модерация отзывов</li>
+              <li>Управление контентом и соцпорталом</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Локальный социальный портал</h2>
+          <p>Контент вокруг района и Малаховского озера: новости, события, инициативы жителей.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card"><h3>Новости района</h3><p>Публикации о жизни микрорайона, расписании мероприятий и изменениях инфраструктуры.</p></article>
+          <article class="card"><h3>Афиша</h3><p>Детские, спортивные и районные активности на территории ТЦ и рядом с озером.</p></article>
+          <article class="card"><h3>Обратная связь</h3><p>Сбор отзывов, пожеланий и идей по развитию общественного пространства вокруг ТЦ.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rent">
+      <div class="container">
+        <div class="section-head">
+          <h2>Подача заявки на аренду</h2>
+          <p>Форма привлечения новых арендаторов (публичная).</p>
+        </div>
+        <div class="card">
+          <form onsubmit="return submitRent(event)">
+            <div class="inline">
+              <input id="company" type="text" placeholder="Название компании" />
+              <input id="contact" type="text" placeholder="Контактное лицо" />
+            </div>
+            <div class="inline">
+              <input id="phone" type="tel" placeholder="Телефон" />
+              <input id="email" type="email" placeholder="Email" />
+            </div>
+            <textarea id="request" placeholder="Кратко опишите формат аренды и требуемую площадь"></textarea>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          </form>
+          <div id="rentNote" class="note">Заявка отправлена. Менеджер ТЦ свяжется с вами.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <h2>Контакты</h2>
+          <p>Адрес и маршрут в Яндекс Картах.</p>
+        </div>
+        <div class="map-box">
+          <div>
+            <p><strong>ТЦ «Старые дачи»</strong></p>
+            <p>Район Малаховского озера</p>
+            <p>Телефон: +7 (495) 000-00-00</p>
+            <p>Email: info@staryedachi.ru</p>
+          </div>
+          <a class="btn btn-light" href="https://yandex.ru/maps/-/CPWS6ULs" target="_blank" rel="noopener noreferrer">Открыть карту</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 ТЦ «Старые дачи». Районный торговый центр и локальный портал сообщества.</p>
+    </div>
+  </footer>
+
+  <script>
+    var categoryFilter = document.getElementById("categoryFilter");
+    var floorFilter = document.getElementById("floorFilter");
+    var tenantCards = Array.prototype.slice.call(document.querySelectorAll(".tenant"));
+    var emptyState = document.getElementById("emptyState");
+    var resetButton = document.getElementById("resetFilters");
+
+    function applyTenantFilters() {
+      var category = categoryFilter.value;
+      var floor = floorFilter.value;
+      var visibleCount = 0;
+      tenantCards.forEach(function(card) {
+        var cardCategory = card.getAttribute("data-category");
+        var cardFloor = card.getAttribute("data-floor");
+        var categoryOk = category === "all" || category === cardCategory;
+        var floorOk = floor === "all" || floor === cardFloor;
+        var show = categoryOk && floorOk;
+        card.style.display = show ? "block" : "none";
+        if (show) visibleCount += 1;
+      });
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    categoryFilter.addEventListener("change", applyTenantFilters);
+    floorFilter.addEventListener("change", applyTenantFilters);
+    resetButton.addEventListener("click", function() {
+      categoryFilter.value = "all";
+      floorFilter.value = "all";
+      applyTenantFilters();
+    });
+
+    function submitRent(event) {
+      event.preventDefault();
+      var company = document.getElementById("company").value.trim();
+      var contact = document.getElementById("contact").value.trim();
+      var phone = document.getElementById("phone").value.trim();
+      var email = document.getElementById("email").value.trim();
+      var request = document.getElementById("request").value.trim();
+      var note = document.getElementById("rentNote");
+      if (!company || !contact || phone.length < 6 || !email.includes("@") || request.length < 10) {
+        note.style.display = "block";
+        note.style.color = "var(--danger)";
+        note.textContent = "Проверьте поля формы: заполните все обязательные данные.";
+        return false;
+      }
+      note.style.display = "block";
+      note.style.color = "var(--ok)";
+      note.textContent = "Заявка отправлена. Менеджер ТЦ свяжется с вами.";
+      event.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
